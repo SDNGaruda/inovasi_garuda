@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
+}
+
+/* Ekspor PDF = cetak halaman (Simpan sebagai PDF). Sembunyikan chrome aplikasi. */
+@media print {
+  aside, header, .print-hide { display: none !important; }
+  .app-main { padding-left: 0 !important; }
+  body { background: #fff; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }
