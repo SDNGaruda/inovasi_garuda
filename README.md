@@ -18,14 +18,20 @@ untuk menguji hak akses. Data adalah data dummy; upload file disimulasikan.
 ### 1. Supabase
 1. Buat project di supabase.com.
 2. SQL Editor → tempel & jalankan seluruh `supabase/schema.sql`.
+   - Jika `schema.sql` versi lama sudah pernah dijalankan, jalankan **`supabase/patch-01.sql`** (sekali, aman diulang).
+     Patch ini memberi izin tabel untuk pengguna login, menambah setting semester aktif, dan melonggarkan
+     baca `settings` untuk data tidak sensitif.
 3. Authentication → Providers: aktifkan Email dan (opsional) Google. Tambahkan Redirect URL
    `https://<domain-anda>/auth/callback` (dan `http://localhost:3000/auth/callback`).
-4. Daftar/login sekali, lalu jadikan diri Anda admin:
+4. Buat akun admin pertama: **Authentication → Users → Add user** (centang *Auto Confirm User*), lalu:
    ```sql
-   update public.profiles set role = 'admin'
-   where id = (select id from auth.users where email = 'email-anda@sekolah.sch.id');
+   insert into public.profiles (id, full_name, role)
+   select id, 'Nama Kepala Sekolah', 'admin' from auth.users where email = 'email-anda@sekolah.sch.id'
+   on conflict (id) do update set role = 'admin', full_name = excluded.full_name;
    ```
-   Akun baru otomatis berperan `siswa_ortu`; admin menaikkan role lewat menu **Pengaturan & Manajemen User**.
+   (Bentuk `insert … on conflict` dipakai agar tetap berhasil walau profil belum terbentuk otomatis.)
+   Akun lain dibuat dengan cara yang sama di Supabase, lalu role-nya diatur di **Pengaturan & Manajemen User**.
+   Disarankan mematikan *Allow new users to sign up* (Authentication → Sign In / Providers).
 5. Isi `.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, dan set `NEXT_PUBLIC_DEMO_MODE=false`.
 
 ### 2. Google Drive (Service Account)
@@ -47,6 +53,19 @@ git remote add origin <repo-github> && git push -u origin main
 ```
 Import repo di vercel.com, lalu salin semua variabel `.env.example` ke Project Settings → Environment Variables.
 Untuk `GOOGLE_PRIVATE_KEY`, tempel nilai dengan `\n` literal.
+
+## Mengisi data awal (setelah login sebagai admin)
+
+Semua dilakukan dari menu **Pengaturan & Manajemen User**, urut dari atas ke bawah:
+
+1. **Identitas Sekolah**: nama sekolah dan semester aktif.
+2. **Impor Data Siswa (CSV)**: unduh template, isi (`nisn, nama, kelas, jk, kontak_ortu`, opsional `inklusi`), lalu impor.
+   Kelas dibuat otomatis; NISN yang sudah ada diperbarui, bukan digandakan. Mendukung pemisah koma maupun titik koma (Excel Indonesia).
+3. **Manajemen User**: isi nama + NIP, atur role, dan untuk akun orang tua pilih siswa yang terhubung.
+4. **Penugasan Guru**: tetapkan wali kelas dan guru mapel. Tanpa ini guru tidak bisa menyimpan absensi/nilai
+   (RLS hanya mengizinkan kelas yang ditugaskan padanya).
+5. **Ekskul** (menu Kegiatan Ekskul): tambah ekskul dan anggota; keaktifan (%) diisi per anggota.
+6. **Program Sekolah**: tambah program dan unggah proposal/LPJ.
 
 ## Struktur
 
@@ -74,5 +93,7 @@ Untuk `GOOGLE_PRIVATE_KEY`, tempel nilai dengan `\n` literal.
   karena kamera/GPS didelegasikan ke iframe lewat atribut `allow`.
 - **Batas upload 4 MB** karena body request fungsi serverless Vercel ±4,5 MB.
 - **Ekspor PDF** memakai cetak browser (Simpan sebagai PDF) dengan gaya cetak khusus; CSV dibuat di sisi klien.
-- Halaman masih memakai data dummy; langkah berikutnya adalah mengganti `lib/dummy-data.ts` dengan query ke
-  Supabase (view `student_performance_index`, `class_performance_summary`).
+- **Mode demo vs produksi**: `NEXT_PUBLIC_DEMO_MODE=true` memakai `lib/dummy-data.ts`; `false` membaca/menulis Supabase
+  lewat `lib/data.ts` (satu-satunya tempat query). Ubah variabel ini di Vercel lalu *Redeploy*.
+- **Pengujian**: `supabase/schema.sql` diuji di Postgres lokal (48 pemeriksaan RLS, trigger, view). Alur UI diuji
+  di mode demo untuk semua role. Query `lib/data.ts` ke Supabase sungguhan belum diuji dari lingkungan pengembangan.

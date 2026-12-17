@@ -7,14 +7,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { ProgressBar } from "@/components/ui/skeleton";
-import { CLASSES, type Student, type Weights, performanceIndex } from "@/lib/dummy-data";
+import { type Student, type Weights, performanceIndex } from "@/lib/dummy-data";
 
 const PAGE = 10;
 
 const indexTone = (v: number) => (v >= 85 ? "bg-emerald-500" : v >= 75 ? "bg-sky-500" : v >= 65 ? "bg-amber-500" : "bg-red-500");
 const pointTone = (p: number) => (p >= 20 ? "red" : p >= 10 ? "amber" : p > 0 ? "slate" : "emerald");
 
-export function StudentTable({ students, weights }: { students: Student[]; weights: Weights }) {
+export function StudentTable({ students, weights, classNames }: { students: Student[]; weights: Weights; classNames: string[] }) {
   const [q, setQ] = useState("");
   const [cls, setCls] = useState("");
   const [page, setPage] = useState(1);
@@ -60,7 +60,7 @@ export function StudentTable({ students, weights }: { students: Student[]; weigh
             </div>
             <Select className="w-40" value={cls} onChange={(e) => { setCls(e.target.value); setPage(1); }} aria-label="Filter kelas">
               <option value="">Semua kelas</option>
-              {CLASSES.map((c) => <option key={c}>{c}</option>)}
+              {classNames.map((c) => <option key={c}>{c}</option>)}
             </Select>
             <Button variant="outline" size="sm" onClick={exportCsv}><Download className="h-4 w-4" />CSV</Button>
             <Button variant="outline" size="sm" onClick={() => window.print()}><Printer className="h-4 w-4" />PDF</Button>

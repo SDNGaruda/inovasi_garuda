@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GraduationCap, X } from "lucide-react";
 import { navFor, type Role } from "@/lib/roles";
-import { SCHOOL_NAME } from "@/lib/dummy-data";
+import { useSchoolName } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
 export function Sidebar({ role, open, onClose }: { role: Role; open: boolean; onClose: () => void }) {
   const pathname = usePathname();
   const items = navFor(role);
+  const schoolName = useSchoolName();
 
   return (
     <>
@@ -34,7 +35,7 @@ export function Sidebar({ role, open, onClose }: { role: Role; open: boolean; on
           </div>
           <div className="min-w-0 leading-tight">
             <p className="truncate text-sm font-semibold text-slate-900">SIM Sekolah</p>
-            <p className="truncate text-[11px] text-slate-500">{SCHOOL_NAME}</p>
+            <p className="truncate text-[11px] text-slate-500">{schoolName}</p>
           </div>
           <button onClick={onClose} className="ml-auto rounded-md p-1 text-slate-400 hover:bg-slate-100 lg:hidden" aria-label="Tutup menu">
             <X className="h-5 w-5" />

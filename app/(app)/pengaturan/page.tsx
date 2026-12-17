@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link2, Loader2, Save, Scale, Users } from "lucide-react";
+import { Building2, Link2, Loader2, Save, Scale } from "lucide-react";
 import { PageHeader, Notice } from "@/components/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input, Label, Select } from "@/components/ui/input";
+import { Input, Label } from "@/components/ui/input";
+import { ImportStudents } from "@/components/settings/import-students";
+import { Assignments } from "@/components/settings/assignments";
+import { UserManagement } from "@/components/settings/user-management";
 import { DEFAULT_SETTINGS, getSettings, saveSettings, validateHttpsUrl } from "@/lib/settings";
-import { createClient, isDemoMode } from "@/lib/supabase/client";
-import { DEMO_USERS } from "@/lib/dummy-data";
-import { ROLE_LABEL, type Role } from "@/lib/roles";
+import { isDemoMode } from "@/lib/supabase/client";
 
 type Msg = { tone: "emerald" | "red"; text: string } | null;
 const WEIGHT_FIELDS = [
@@ -31,21 +31,41 @@ export default function PengaturanPage() {
   const idxSum = sum(WEIGHT_FIELDS);
   const gradeSum = sum(GRADE_FIELDS);
 
-  async function save(group: string, keys: string[], validate?: () => string | null) {
+  async function save(group: string, keys: string[], validate?: () => string | null, okText = "Pengaturan tersimpan.") {
     const err = validate?.();
     if (err) { setMsg({ tone: "red", text: err }); return; }
     setBusy(group);
     const res = await saveSettings(Object.fromEntries(keys.map((k) => [k, v[k]])));
     setBusy(null);
-    setMsg(res.ok ? { tone: "emerald", text: "Pengaturan tersimpan." } : { tone: "red", text: res.error ?? "Gagal menyimpan." });
+    setMsg(res.ok ? { tone: "emerald", text: okText } : { tone: "red", text: res.error ?? "Gagal menyimpan." });
   }
+
+  const Spin = ({ id }: { id: string }) => (busy === id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />);
 
   return (
     <>
       <PageHeader title="Pengaturan & Manajemen User" description="Khusus Admin. Perubahan berlaku langsung tanpa mengubah kode program." />
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {/* Identitas sekolah */}
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2"><Building2 className="h-4 w-4 text-emerald-600" />Identitas Sekolah</CardTitle>
+            <CardDescription>Nama tampil di sidebar (muncul setelah halaman dimuat ulang). Semester aktif dipakai di Daftar Nilai.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid gap-3 sm:grid-cols-[1fr_220px_auto] sm:items-end">
+              <div><Label htmlFor="sn">Nama sekolah</Label><Input id="sn" value={v.school_name} onChange={(e) => set("school_name", e.target.value)} /></div>
+              <div><Label htmlFor="sem">Semester aktif</Label><Input id="sem" placeholder="2026/2027-Ganjil" value={v.current_semester} onChange={(e) => set("current_semester", e.target.value)} /></div>
+              <Button disabled={busy === "id"} onClick={() => save("id", ["school_name", "current_semester"],
+                () => (!v.school_name.trim() || !v.current_semester.trim() ? "Nama sekolah dan semester tidak boleh kosong." : null))}>
+                <Spin id="id" />Simpan
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* URL presensi guru */}
         <Card className="lg:col-span-2">
           <CardHeader>
@@ -60,10 +80,10 @@ export default function PengaturanPage() {
               <Button disabled={busy === "url"} onClick={() => {
                 const clean = validateHttpsUrl(v.teacher_attendance_url);
                 if (!clean) { setMsg({ tone: "red", text: "URL tidak valid. Gunakan alamat lengkap berawalan https://" }); return; }
-                set("teacher_attendance_url", clean);
-                save("url", ["teacher_attendance_url"]);
+                setV((p) => ({ ...p, teacher_attendance_url: clean }));
+                saveSettings({ teacher_attendance_url: clean }).then((r) => setMsg(r.ok ? { tone: "emerald", text: "URL presensi tersimpan." } : { tone: "red", text: r.error ?? "Gagal menyimpan." }));
               }}>
-                {busy === "url" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Simpan URL
+                <Spin id="url" />Simpan URL
               </Button>
             </div>
           </CardContent>
@@ -73,7 +93,7 @@ export default function PengaturanPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2"><Scale className="h-4 w-4 text-emerald-600" />Bobot Indeks Prestasi</CardTitle>
-            <CardDescription>Total disarankan 100%. Saat ini: <b className={idxSum === 100 ? "text-emerald-600" : "text-amber-600"}>{idxSum}%</b></CardDescription>
+            <CardDescription>Total harus 100%. Saat ini: <b className={idxSum === 100 ? "text-emerald-600" : "text-amber-600"}>{idxSum}%</b></CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 gap-3">
@@ -84,7 +104,7 @@ export default function PengaturanPage() {
             </div>
             <Button className="mt-4" disabled={busy === "idx"} onClick={() => save("idx", WEIGHT_FIELDS.map(([k]) => k),
               () => (idxSum !== 100 ? "Total bobot Indeks Prestasi harus 100%." : null))}>
-              {busy === "idx" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Simpan bobot
+              <Spin id="idx" />Simpan bobot
             </Button>
           </CardContent>
         </Card>
@@ -104,71 +124,16 @@ export default function PengaturanPage() {
             </div>
             <Button className="mt-4" disabled={busy === "grade"} onClick={() => save("grade", GRADE_FIELDS.map(([k]) => k),
               () => (gradeSum !== 100 ? "Total bobot nilai harus 100%." : null))}>
-              {busy === "grade" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}Simpan bobot
+              <Spin id="grade" />Simpan bobot
             </Button>
-            {!isDemoMode && <p className="mt-2 text-xs text-slate-400">Nilai lama dihitung ulang dengan menjalankan <code>select recalculate_all_grades()</code> di SQL Editor.</p>}
+            {!isDemoMode && <p className="mt-2 text-xs text-slate-400">Bobot baru berlaku untuk nilai yang disimpan sesudahnya. Untuk menghitung ulang nilai lama, jalankan <code>select recalculate_all_grades();</code> di SQL Editor.</p>}
           </CardContent>
         </Card>
 
+        <ImportStudents />
+        <Assignments />
         <UserManagement />
       </div>
     </>
-  );
-}
-
-type Row = { id: string; name: string; nip: string; role: Role };
-
-function UserManagement() {
-  const [rows, setRows] = useState<Row[]>(DEMO_USERS.map((u) => ({ id: u.id, name: u.name, nip: u.nip, role: u.role })));
-  const [err, setErr] = useState("");
-
-  useEffect(() => {
-    if (isDemoMode) return;
-    createClient().from("profiles").select("id, full_name, nip_nisn, role").order("full_name").then(({ data, error }) => {
-      if (error) { setErr(error.message); return; }
-      setRows((data ?? []).map((p) => ({ id: p.id, name: p.full_name, nip: p.nip_nisn ?? "—", role: p.role as Role })));
-    });
-  }, []);
-
-  async function changeRole(id: string, role: Role) {
-    setErr("");
-    const prev = rows;
-    setRows((r) => r.map((x) => (x.id === id ? { ...x, role } : x)));
-    if (isDemoMode) return;
-    const { error } = await createClient().from("profiles").update({ role }).eq("id", id);
-    if (error) { setErr(error.message); setRows(prev); }
-  }
-
-  return (
-    <Card className="lg:col-span-2">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2"><Users className="h-4 w-4 text-emerald-600" />Manajemen User</CardTitle>
-        <CardDescription>Atur role tiap pengguna. User baru otomatis berperan “Siswa / Orang Tua” sampai dinaikkan oleh admin.</CardDescription>
-      </CardHeader>
-      {err && <div className="px-5"><Notice tone="red">{err}</Notice></div>}
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[560px] text-sm">
-          <thead><tr className="border-y border-slate-100 bg-slate-50/70 text-left text-xs font-medium text-slate-500">
-            <th className="px-5 py-2.5">Nama</th><th className="px-3">NIP / NISN</th><th className="px-5">Role</th>
-          </tr></thead>
-          <tbody className="divide-y divide-slate-100">
-            {rows.map((r) => (
-              <tr key={r.id}>
-                <td className="px-5 py-2.5 font-medium text-slate-900">{r.name}</td>
-                <td className="px-3 text-slate-500">{r.nip}</td>
-                <td className="px-5 py-2">
-                  <div className="flex items-center gap-2">
-                    <Select className="h-8 w-56 text-xs" value={r.role} onChange={(e) => changeRole(r.id, e.target.value as Role)} aria-label={`Role ${r.name}`}>
-                      {(Object.keys(ROLE_LABEL) as Role[]).map((k) => <option key={k} value={k}>{ROLE_LABEL[k]}</option>)}
-                    </Select>
-                    {r.role === "admin" && <Badge tone="emerald">Admin</Badge>}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </Card>
   );
 }

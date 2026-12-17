@@ -13,7 +13,7 @@ export const CATEGORIES: Record<
   { folderEnv: string; roles: string[] }
 > = {
   surat_izin: { folderEnv: "GDRIVE_FOLDER_SURAT_IZIN", roles: ["admin", "guru"] },
-  proposal_program: { folderEnv: "GDRIVE_FOLDER_PROGRAM", roles: ["admin", "guru", "pembina_ekskul"] },
+  proposal_program: { folderEnv: "GDRIVE_FOLDER_PROGRAM", roles: ["admin"] },
   bukti_pelanggaran: { folderEnv: "GDRIVE_FOLDER_PELANGGARAN", roles: ["admin", "bk_inklusi"] },
   asesmen_inklusi: { folderEnv: "GDRIVE_FOLDER_INKLUSI", roles: ["admin", "bk_inklusi"] },
 };

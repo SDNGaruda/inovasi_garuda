@@ -141,6 +141,7 @@ create table if not exists public.settings (
 
 insert into public.settings (key, value, description) values
   ('school_name',            'SMP Negeri Harapan Bangsa',  'Nama sekolah'),
+  ('current_semester',       '2026/2027-Ganjil',           'Semester aktif (dipakai di Daftar Nilai)'),
   ('weight_academic',        '40',  'Bobot Indeks Prestasi: Rata-rata akademik (%)'),
   ('weight_attendance',      '30',  'Bobot Indeks Prestasi: Kehadiran (%)'),
   ('weight_extracurricular', '20',  'Bobot Indeks Prestasi: Keaktifan program & ekskul (%)'),
@@ -455,12 +456,13 @@ create policy inclusion_all on public.inclusion_records for all to authenticated
 
 -- settings ------------------------------------------------------------
 -- URL presensi guru: hanya admin & guru yang boleh membaca.
--- Pengaturan lain (bobot, nama sekolah): semua staf.
+-- Pengaturan lain (bobot, nama sekolah, semester): semua pengguna login
+-- (tidak sensitif; siswa_ortu butuh bobot agar rincian indeks konsisten).
 create policy settings_select on public.settings for select to authenticated
   using (
     case when key = 'teacher_attendance_url'
          then public.has_role('admin', 'guru')
-         else public.is_staff() end
+         else true end
   );
 create policy settings_update_admin on public.settings for update to authenticated
   using (public.has_role('admin')) with check (public.has_role('admin'));
