@@ -30,11 +30,11 @@ export function Sidebar({ role, open, onClose }: { role: Role; open: boolean; on
         aria-label="Navigasi utama"
       >
         <div className="flex h-16 items-center gap-3 border-b border-slate-100 px-5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-white shadow-sm">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-400 text-slate-900 shadow-sm">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div className="min-w-0 leading-tight">
-            <p className="truncate text-sm font-semibold text-slate-900">SIM Sekolah</p>
+            <p className="truncate text-sm font-semibold text-slate-900">Si Pantas</p>
             <p className="truncate text-[11px] text-slate-500">{schoolName}</p>
           </div>
           <button onClick={onClose} className="ml-auto rounded-md p-1 text-slate-400 hover:bg-slate-100 lg:hidden" aria-label="Tutup menu">
@@ -53,11 +53,11 @@ export function Sidebar({ role, open, onClose }: { role: Role; open: boolean; on
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                  active ? "bg-emerald-50 text-emerald-700" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  active ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 )}
               >
-                {active && <span className="absolute left-0 top-1.5 h-6 w-1 rounded-r-full bg-emerald-500" />}
-                <Icon className={cn("h-[18px] w-[18px] shrink-0", active ? "text-emerald-600" : "text-slate-400 group-hover:text-slate-600")} />
+                {active && <span className="absolute left-0 top-1.5 h-6 w-1 rounded-r-full bg-brand-400" />}
+                <Icon className={cn("h-[18px] w-[18px] shrink-0", active ? "text-brand-600" : "text-slate-400 group-hover:text-slate-600")} />
                 <span className="leading-tight">{label}</span>
               </Link>
             );

@@ -51,7 +51,7 @@ export default function PengaturanPage() {
         {/* Identitas sekolah */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Building2 className="h-4 w-4 text-emerald-600" />Identitas Sekolah</CardTitle>
+            <CardTitle className="flex items-center gap-2"><Building2 className="h-4 w-4 text-brand-600" />Identitas Sekolah</CardTitle>
             <CardDescription>Nama tampil di sidebar (muncul setelah halaman dimuat ulang). Semester aktif dipakai di Daftar Nilai.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -69,7 +69,7 @@ export default function PengaturanPage() {
         {/* URL presensi guru */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Link2 className="h-4 w-4 text-emerald-600" />Sistem Presensi Guru</CardTitle>
+            <CardTitle className="flex items-center gap-2"><Link2 className="h-4 w-4 text-brand-600" />Sistem Presensi Guru</CardTitle>
             <CardDescription>Alamat yang ditampilkan di menu Presensi Guru (iframe). Harus diawali https://.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -92,7 +92,7 @@ export default function PengaturanPage() {
         {/* Bobot indeks */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Scale className="h-4 w-4 text-emerald-600" />Bobot Indeks Prestasi</CardTitle>
+            <CardTitle className="flex items-center gap-2"><Scale className="h-4 w-4 text-brand-600" />Bobot Indeks Prestasi</CardTitle>
             <CardDescription>Total harus 100%. Saat ini: <b className={idxSum === 100 ? "text-emerald-600" : "text-amber-600"}>{idxSum}%</b></CardDescription>
           </CardHeader>
           <CardContent>
@@ -112,7 +112,7 @@ export default function PengaturanPage() {
         {/* Bobot nilai */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Scale className="h-4 w-4 text-emerald-600" />Bobot Nilai Akademik</CardTitle>
+            <CardTitle className="flex items-center gap-2"><Scale className="h-4 w-4 text-brand-600" />Bobot Nilai Akademik</CardTitle>
             <CardDescription>Rumus rata-rata nilai. Saat ini: <b className={gradeSum === 100 ? "text-emerald-600" : "text-amber-600"}>{gradeSum}%</b></CardDescription>
           </CardHeader>
           <CardContent>

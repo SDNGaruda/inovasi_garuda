@@ -1,4 +1,4 @@
-# SIM Sekolah Terpadu
+# Si Pantas
 
 Next.js 15 (App Router) · TypeScript · Tailwind · Supabase (Postgres + Auth + RLS) · Google Drive API · Recharts.
 
@@ -30,9 +30,15 @@ untuk menguji hak akses. Data adalah data dummy; upload file disimulasikan.
    on conflict (id) do update set role = 'admin', full_name = excluded.full_name;
    ```
    (Bentuk `insert … on conflict` dipakai agar tetap berhasil walau profil belum terbentuk otomatis.)
-   Akun lain dibuat dengan cara yang sama di Supabase, lalu role-nya diatur di **Pengaturan & Manajemen User**.
+   Akun lain tidak perlu dibuat di Supabase: admin cukup klik **Tambah User** di **Pengaturan & Manajemen User**
+   (lihat langkah 6 — butuh `SUPABASE_SERVICE_ROLE_KEY`).
    Disarankan mematikan *Allow new users to sign up* (Authentication → Sign In / Providers).
 5. Isi `.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, dan set `NEXT_PUBLIC_DEMO_MODE=false`.
+6. Untuk fitur **Tambah / Edit / Hapus User** dari aplikasi, isi juga `SUPABASE_SERVICE_ROLE_KEY`
+   (Supabase → Project Settings → API → `service_role`). Key ini RAHASIA dan hanya dipakai di server:
+   isi di Vercel saja, jangan beri awalan `NEXT_PUBLIC_`, jangan masuk GitHub. Setelah menambah variabel, **Redeploy**.
+7. Nama sekolah bawaan di database lama masih nama lama: jalankan **`supabase/patch-02.sql`** sekali
+   (atau ubah di Pengaturan → Identitas Sekolah).
 
 ### 2. Google Drive (Service Account)
 1. Google Cloud Console → buat project → aktifkan **Google Drive API**.
@@ -48,7 +54,7 @@ yang mengecek role (mis. `asesmen_inklusi` hanya admin & bk_inklusi).
 
 ### 3. Deploy ke Vercel
 ```bash
-git init && git add . && git commit -m "SIM Sekolah"
+git init && git add . && git commit -m "Si Pantas"
 git remote add origin <repo-github> && git push -u origin main
 ```
 Import repo di vercel.com, lalu salin semua variabel `.env.example` ke Project Settings → Environment Variables.
@@ -59,9 +65,11 @@ Untuk `GOOGLE_PRIVATE_KEY`, tempel nilai dengan `\n` literal.
 Semua dilakukan dari menu **Pengaturan & Manajemen User**, urut dari atas ke bawah:
 
 1. **Identitas Sekolah**: nama sekolah dan semester aktif.
-2. **Impor Data Siswa (CSV)**: unduh template, isi (`nisn, nama, kelas, jk, kontak_ortu`, opsional `inklusi`), lalu impor.
-   Kelas dibuat otomatis; NISN yang sudah ada diperbarui, bukan digandakan. Mendukung pemisah koma maupun titik koma (Excel Indonesia).
-3. **Manajemen User**: isi nama + NIP, atur role, dan untuk akun orang tua pilih siswa yang terhubung.
+2. **Impor Data Siswa (CSV / Excel)**: unduh template (Excel atau CSV), isi (`nisn, nama, kelas, jk, kontak_ortu`, opsional `inklusi`), lalu impor.
+   Kelas dibuat otomatis; NISN yang sudah ada diperbarui, bukan digandakan. Excel: file `.xlsx`, data di sheet pertama
+   (format `.xls` lama harus disimpan ulang sebagai `.xlsx`). CSV mendukung pemisah koma maupun titik koma.
+3. **Manajemen User**: **Tambah User** (nama, email, role, kata sandi — bisa dibuat acak), **Edit akun** (ganti email / atur ulang kata sandi),
+   hapus akun, atur nama + NIP + role, dan untuk akun orang tua pilih siswa yang terhubung.
 4. **Penugasan Guru**: tetapkan wali kelas dan guru mapel. Tanpa ini guru tidak bisa menyimpan absensi/nilai
    (RLS hanya mengizinkan kelas yang ditugaskan padanya).
 5. **Ekskul** (menu Kegiatan Ekskul): tambah ekskul dan anggota; keaktifan (%) diisi per anggota.

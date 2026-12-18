@@ -54,7 +54,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
 
         {user && (
           <div className="flex items-center gap-3 border-l border-slate-200 pl-3 sm:pl-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-xs font-semibold text-emerald-700">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-brand-800">
               {initials(user.name)}
             </div>
             <div className="hidden leading-tight sm:block">

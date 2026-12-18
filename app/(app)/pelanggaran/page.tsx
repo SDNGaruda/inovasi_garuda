@@ -112,7 +112,7 @@ export default function PelanggaranPage() {
                       <td className="px-3 text-slate-500">{v.action}</td>
                       <td className="px-5">
                         <div className="flex items-center justify-end gap-2">
-                          {v.file && !isDemoMode && <a href={`/api/gdrive-file/${encodeURIComponent(v.file)}?cat=bukti_pelanggaran`} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-emerald-600" aria-label="Lihat bukti"><FileText className="h-4 w-4" /></a>}
+                          {v.file && !isDemoMode && <a href={`/api/gdrive-file/${encodeURIComponent(v.file)}?cat=bukti_pelanggaran`} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-brand-700" aria-label="Lihat bukti"><FileText className="h-4 w-4" /></a>}
                           <button onClick={() => remove(v.id)} className="text-slate-300 hover:text-red-500" aria-label="Hapus"><Trash2 className="h-4 w-4" /></button>
                         </div>
                       </td>

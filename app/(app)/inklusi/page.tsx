@@ -38,7 +38,7 @@ export default function InklusiPage() {
             <div className="max-h-[560px] divide-y divide-slate-100 overflow-y-auto border-t border-slate-100">
               {list.map((s) => (
                 <button key={s.id} onClick={() => setSel(s.id)}
-                  className={cn("flex w-full items-center justify-between px-5 py-3 text-left transition hover:bg-slate-50", sel === s.id && "bg-emerald-50/60")}>
+                  className={cn("flex w-full items-center justify-between px-5 py-3 text-left transition hover:bg-slate-50", sel === s.id && "bg-brand-50")}>
                   <span><span className="block text-sm font-medium text-slate-900">{s.name}</span><span className="text-xs text-slate-400">{s.cls} · {s.nisn}</span></span>
                   <Badge tone="violet">{s.type}</Badge>
                 </button>
@@ -81,7 +81,7 @@ function Editor({ s, onSaved }: { s: InclusionStudent; onSaved: () => void }) {
             <div className="flex flex-wrap items-center gap-3">
               <FileUpload category="asesmen_inklusi" label={current ? "Ganti dokumen" : "Unggah asesmen"} onUploaded={(r) => setFile(r.fileId)} />
               {current && !isDemoMode && (
-                <a href={`/api/gdrive-file/${encodeURIComponent(current)}?cat=asesmen_inklusi`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 hover:underline">
+                <a href={`/api/gdrive-file/${encodeURIComponent(current)}?cat=asesmen_inklusi`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-700 hover:underline">
                   <FileText className="h-4 w-4" />Buka dokumen
                 </a>
               )}

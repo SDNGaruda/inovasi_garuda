@@ -3,7 +3,7 @@ import "./globals.css";
 import { RoleProvider } from "@/components/role-provider";
 
 export const metadata: Metadata = {
-  title: "SIM Sekolah Terpadu",
+  title: "Si Pantas",
   description: "Sistem Informasi Manajemen Sekolah: absensi, nilai, ekskul, pelanggaran, dan siswa inklusi.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

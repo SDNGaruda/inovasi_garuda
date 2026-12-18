@@ -23,7 +23,7 @@ export function EmptyState({
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400"><Inbox className="h-6 w-6" /></div>
       <p className="font-medium text-slate-900">{title}</p>
       {hint && <p className="max-w-md text-sm text-slate-500">{hint}</p>}
-      {href && action && <Link href={href} className="mt-2 text-sm font-medium text-emerald-600 hover:underline">{action} →</Link>}
+      {href && action && <Link href={href} className="mt-2 text-sm font-medium text-brand-700 hover:underline">{action} →</Link>}
     </Card>
   );
 }

@@ -40,16 +40,30 @@ const HEADERS: Record<string, string> = {
   inklusi: "inclusion", jenis_inklusi: "inclusion",
 };
 
-export function parseStudentsCsv(text: string): { rows: StudentCsvRow[]; hasInclusion: boolean; errors: string[] } {
-  const table = parseCsv(text);
+export type StudentParseResult = { rows: StudentCsvRow[]; hasInclusion: boolean; errors: string[]; warnings: string[] };
+
+export function parseStudentsCsv(text: string): StudentParseResult {
+  return parseStudentsTable(parseCsv(text));
+}
+
+/** Ubah sel Excel (string/angka/tanggal/kosong) menjadi teks rapi. */
+export function cellToString(v: unknown): string {
+  if (v == null) return "";
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  return String(v).trim();
+}
+
+/** Validasi tabel (baris pertama = judul kolom). Dipakai oleh impor CSV dan Excel. */
+export function parseStudentsTable(table: string[][]): StudentParseResult {
   const errors: string[] = [];
-  if (table.length < 2) return { rows: [], hasInclusion: false, errors: ["File kosong atau hanya berisi judul kolom."] };
+  const warnings: string[] = [];
+  if (table.length < 2) return { rows: [], hasInclusion: false, errors: ["File kosong atau hanya berisi judul kolom."], warnings };
 
   const keys = table[0].map((h) => HEADERS[h.toLowerCase().replace(/[^a-z_ ]/g, "").trim().replace(/\s+/g, "_")] ?? "");
   for (const need of ["nisn", "name", "class", "gender"]) {
     if (!keys.includes(need)) errors.push(`Kolom wajib tidak ditemukan: ${{ nisn: "nisn", name: "nama", class: "kelas", gender: "jk" }[need]}`);
   }
-  if (errors.length) return { rows: [], hasInclusion: false, errors };
+  if (errors.length) return { rows: [], hasInclusion: false, errors, warnings };
 
   const idx = (k: string) => keys.indexOf(k);
   const hasInclusion = keys.includes("inclusion");
@@ -74,5 +88,8 @@ export function parseStudentsCsv(text: string): { rows: StudentCsvRow[]; hasIncl
       inclusion: hasInclusion ? (r[idx("inclusion")] || null) : undefined,
     });
   });
-  return { rows, hasInclusion, errors };
+  // NISN biasanya 10 digit; kurang dari itu sering berarti angka 0 di depan hilang (Excel mengubah NISN jadi angka).
+  const short = rows.filter((r) => /^\d+$/.test(r.nisn) && r.nisn.length < 10).length;
+  if (short > 0) warnings.push(`${short} NISN kurang dari 10 digit. Jika angka 0 di depan hilang, ubah kolom NISN menjadi format Teks lalu isi ulang.`);
+  return { rows, hasInclusion, errors, warnings };
 }

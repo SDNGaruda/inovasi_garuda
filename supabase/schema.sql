@@ -140,7 +140,7 @@ create table if not exists public.settings (
 );
 
 insert into public.settings (key, value, description) values
-  ('school_name',            'SMP Negeri Harapan Bangsa',  'Nama sekolah'),
+  ('school_name',            'UPTD SPF SD Negeri Garuda',  'Nama sekolah'),
   ('current_semester',       '2026/2027-Ganjil',           'Semester aktif (dipakai di Daftar Nilai)'),
   ('weight_academic',        '40',  'Bobot Indeks Prestasi: Rata-rata akademik (%)'),
   ('weight_attendance',      '30',  'Bobot Indeks Prestasi: Kehadiran (%)'),

@@ -50,31 +50,31 @@ function LoginForm() {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       {/* Panel merek */}
-      <div className="relative hidden overflow-hidden bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10" />
-        <div className="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-black/10" />
+      <div className="relative hidden overflow-hidden bg-gradient-to-br from-brand-300 via-brand-400 to-brand-500 p-12 text-slate-900 lg:flex lg:flex-col lg:justify-between">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/25" />
+        <div className="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-brand-600/20" />
         <div className="relative flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20"><GraduationCap className="h-6 w-6" /></div>
-          <span className="text-lg font-semibold">SIM Sekolah Terpadu</span>
+          <span className="text-lg font-semibold">Si Pantas</span>
         </div>
         <div className="relative max-w-md">
           <h1 className="text-3xl font-semibold leading-tight">Satu tempat untuk seluruh perjalanan belajar siswa.</h1>
-          <p className="mt-3 text-emerald-50/90">Absensi, nilai, ekskul, kedisiplinan, hingga pendampingan siswa inklusi — terangkum dalam satu Indeks Prestasi.</p>
+          <p className="mt-3 text-slate-800">Absensi, nilai, ekskul, kedisiplinan, hingga pendampingan siswa inklusi — terangkum dalam satu Indeks Prestasi.</p>
           <ul className="mt-8 space-y-4 text-sm">
-            <li className="flex items-center gap-3"><BarChart3 className="h-5 w-5 text-emerald-100" />Indeks Prestasi otomatis, bobot bisa diatur</li>
-            <li className="flex items-center gap-3"><ShieldCheck className="h-5 w-5 text-emerald-100" />Data sensitif dilindungi Row Level Security</li>
-            <li className="flex items-center gap-3"><Users className="h-5 w-5 text-emerald-100" />Akses per peran: admin, guru, BK, pembina, orang tua</li>
+            <li className="flex items-center gap-3"><BarChart3 className="h-5 w-5 text-slate-900/70" />Indeks Prestasi otomatis, bobot bisa diatur</li>
+            <li className="flex items-center gap-3"><ShieldCheck className="h-5 w-5 text-slate-900/70" />Data sensitif dilindungi Row Level Security</li>
+            <li className="flex items-center gap-3"><Users className="h-5 w-5 text-slate-900/70" />Akses per peran: admin, guru, BK, pembina, orang tua</li>
           </ul>
         </div>
-        <p className="relative text-xs text-emerald-100/80">{SCHOOL_NAME}</p>
+        <p className="relative text-xs text-slate-800/80">{SCHOOL_NAME}</p>
       </div>
 
       {/* Form */}
       <div className="flex items-center justify-center bg-white p-6 sm:p-12">
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-white"><GraduationCap className="h-5 w-5" /></div>
-            <span className="font-semibold">SIM Sekolah Terpadu</span>
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-400 text-slate-900"><GraduationCap className="h-5 w-5" /></div>
+            <span className="font-semibold">Si Pantas</span>
           </div>
           <h2 className="text-2xl font-semibold text-slate-900">Selamat datang</h2>
           <p className="mt-1 text-sm text-slate-500">Masuk untuk melanjutkan ke dashboard.</p>
@@ -89,13 +89,13 @@ function LoginForm() {
                   <button
                     key={d.role}
                     onClick={() => { loginDemo(d.role as Role); router.replace("/dashboard"); }}
-                    className="flex w-full items-center justify-between rounded-lg border border-slate-200 px-4 py-3 text-left transition hover:border-emerald-500 hover:bg-emerald-50/50"
+                    className="flex w-full items-center justify-between rounded-lg border border-slate-200 px-4 py-3 text-left transition hover:border-brand-400 hover:bg-brand-50"
                   >
                     <span>
                       <span className="block text-sm font-medium text-slate-900">{ROLE_LABEL[d.role]}</span>
                       <span className="block text-xs text-slate-500">{d.name}</span>
                     </span>
-                    <span className="text-xs font-medium text-emerald-600">Masuk →</span>
+                    <span className="text-xs font-medium text-brand-700">Masuk →</span>
                   </button>
                 ))}
               </div>

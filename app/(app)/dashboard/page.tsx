@@ -138,7 +138,7 @@ function OwnSummary() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="p-6 lg:col-span-1">
           <p className="text-xs font-medium text-slate-500">Indeks Prestasi</p>
-          <p className="mt-2 text-5xl font-semibold tracking-tight text-emerald-600">{idx.toFixed(1)}%</p>
+          <p className="mt-2 text-5xl font-semibold tracking-tight text-brand-700">{idx.toFixed(1)}%</p>
           {rank > 0 && <div className="mt-4 flex items-center gap-2 text-sm text-slate-600"><Medal className="h-4 w-4 text-amber-500" /> Peringkat {rank} dari {peers.length} di kelas</div>}
           <div className="mt-3 flex flex-wrap gap-1.5">
             {s.ekskul.map((e) => <Badge key={e} tone="sky">{e}</Badge>)}

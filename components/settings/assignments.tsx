@@ -33,7 +33,7 @@ export function Assignments() {
   return (
     <Card className="lg:col-span-2">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><BookUser className="h-4 w-4 text-emerald-600" />Penugasan Guru</CardTitle>
+        <CardTitle className="flex items-center gap-2"><BookUser className="h-4 w-4 text-brand-600" />Penugasan Guru</CardTitle>
         <CardDescription>Guru hanya bisa mengisi absensi dan nilai di kelas tempat ia menjadi wali kelas atau guru mapel.</CardDescription>
       </CardHeader>
       <CardContent>

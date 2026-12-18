@@ -3,7 +3,7 @@
 import { createClient, isDemoMode } from "@/lib/supabase/client";
 
 export const DEFAULT_SETTINGS: Record<string, string> = {
-  school_name: "SMP Negeri Harapan Bangsa",
+  school_name: "UPTD SPF SD Negeri Garuda",
   current_semester: "2026/2027-Ganjil",
   weight_academic: "40",
   weight_attendance: "30",

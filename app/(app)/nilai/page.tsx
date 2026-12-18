@@ -151,7 +151,7 @@ function GradeEntry() {
               </tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {list.map((s) => { const r = row(s.id); const a = avg(r); return (
-                  <tr key={s.id} className={edits[s.id] ? "bg-emerald-50/40" : ""}>
+                  <tr key={s.id} className={edits[s.id] ? "bg-brand-50" : ""}>
                     <td className="px-5 py-2"><p className="font-medium text-slate-900">{s.name}</p><p className="text-xs text-slate-400">{s.nisn}</p></td>
                     {(["task", "mid", "fin"] as const).map((k) => (
                       <td key={k} className="px-2"><Input type="number" min={0} max={100} className="h-8 w-20 text-center" value={r[k]} onChange={(e) => set(s.id, k, e.target.value)} aria-label={`${k} ${s.name}`} /></td>

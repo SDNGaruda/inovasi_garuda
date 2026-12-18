@@ -6,7 +6,14 @@ const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: { canvas: "#F8FAFC" },
+      colors: {
+        canvas: "#F8FAFC",
+        // Kuning telur: warna tema aplikasi (tombol, menu aktif, fokus, tautan)
+        brand: {
+          50: "#FFFAEB", 100: "#FFF1C7", 200: "#FFE48F", 300: "#FFD45C", 400: "#FFC53A",
+          500: "#F0AE12", 600: "#C98A06", 700: "#9A6804", 800: "#7A5206",
+        },
+      },
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
       },

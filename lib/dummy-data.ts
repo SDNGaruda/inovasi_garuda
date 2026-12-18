@@ -1,6 +1,6 @@
 // Data dummy realistis untuk Mode Demo. Deterministik (seed tetap) agar tampilan stabil.
 
-export const SCHOOL_NAME = "SMP Negeri Harapan Bangsa";
+export const SCHOOL_NAME = "UPTD SPF SD Negeri Garuda";
 export const TOTAL_STUDENTS = 450;
 export const TOTAL_STAFF = 28;
 export const TODAY_ATTENDANCE_PCT = 94.6;

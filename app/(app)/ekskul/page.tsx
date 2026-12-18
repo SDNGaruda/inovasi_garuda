@@ -90,7 +90,7 @@ function EkskulCard({ e, canManage, onChanged }: { e: EkskulRow; canManage: bool
       <ProgressBar className="mt-4" value={e.rate} barClass="bg-emerald-500" />
       {canManage && (
         <>
-          <button onClick={() => setOpen((o) => !o)} className="mt-3 flex w-full items-center justify-between text-xs font-medium text-emerald-600 hover:text-emerald-700">
+          <button onClick={() => setOpen((o) => !o)} className="mt-3 flex w-full items-center justify-between text-xs font-medium text-brand-700 hover:text-brand-800">
             Kelola anggota <ChevronDown className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} />
           </button>
           {open && <Members ekskulId={e.id} onChanged={onChanged} />}
