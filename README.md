@@ -75,6 +75,23 @@ Semua dilakukan dari menu **Pengaturan & Manajemen User**, urut dari atas ke baw
 5. **Ekskul** (menu Kegiatan Ekskul): tambah ekskul dan anggota; keaktifan (%) diisi per anggota.
 6. **Program Sekolah**: tambah program dan unggah proposal/LPJ.
 
+## Notifikasi (ikon lonceng)
+
+Notifikasi dihitung langsung dari data (tanpa tabel tambahan) dan hilang sendiri begitu masalahnya selesai. Diperbarui saat login,
+tiap 5 menit, saat tab kembali aktif, dan setelah ada data yang disimpan. Status "sudah dibaca" disimpan per akun di browser.
+
+| Notifikasi | Admin | Guru | BK | Pembina | Ortu |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Absensi hari ini belum diisi (hari kerja, mulai 07.00; guru: kelas yang diampu) | ✓ | ✓ | | | |
+| Siswa Alpa ≥ 3 kali dalam 30 hari | ✓ | ✓ | | | |
+| Pelanggaran baru 7 hari terakhir | ✓ | | ✓ | | |
+| Program segera dimulai (≤ 7 hari) / segera berakhir (≤ 3 hari) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Program melewati tanggal selesai tapi masih "Berjalan" | ✓ | | | | |
+| Siswa inklusi belum punya catatan PPI | ✓ | | ✓ | | |
+| Akun orang tua belum terhubung / siswa tanpa kelas | ✓ | | | | |
+| Ekskul tanpa anggota; ekskul tanpa pembina (admin); anggota keaktifan < 60% (pembina) | ✓ | | | ✓ | |
+| Kehadiran anak hari ini selain "Hadir" | | | | | ✓ |
+
 ## Struktur
 
 | Path | Isi |

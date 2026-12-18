@@ -2,7 +2,8 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { BarChart3, GraduationCap, Loader2, ShieldCheck, Users } from "lucide-react";
+import { BarChart3, Loader2, ShieldCheck, Users } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { createClient, isDemoMode } from "@/lib/supabase/client";
 import { useRole } from "@/components/role-provider";
 import { Button } from "@/components/ui/button";
@@ -54,7 +55,7 @@ function LoginForm() {
         <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/25" />
         <div className="absolute -bottom-32 -left-16 h-96 w-96 rounded-full bg-brand-600/20" />
         <div className="relative flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20"><GraduationCap className="h-6 w-6" /></div>
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-sm"><Logo height={36} /></div>
           <span className="text-lg font-semibold">Si Pantas</span>
         </div>
         <div className="relative max-w-md">
@@ -73,7 +74,7 @@ function LoginForm() {
       <div className="flex items-center justify-center bg-white p-6 sm:p-12">
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-400 text-slate-900"><GraduationCap className="h-5 w-5" /></div>
+            <div className="flex h-9 w-9 items-center justify-center"><Logo height={36} /></div>
             <span className="font-semibold">Si Pantas</span>
           </div>
           <h2 className="text-2xl font-semibold text-slate-900">Selamat datang</h2>

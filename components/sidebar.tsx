@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, X } from "lucide-react";
+import { X } from "lucide-react";
+import { Logo } from "@/components/logo";
 import { navFor, type Role } from "@/lib/roles";
 import { useSchoolName } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -30,8 +31,8 @@ export function Sidebar({ role, open, onClose }: { role: Role; open: boolean; on
         aria-label="Navigasi utama"
       >
         <div className="flex h-16 items-center gap-3 border-b border-slate-100 px-5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-400 text-slate-900 shadow-sm">
-            <GraduationCap className="h-5 w-5" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center">
+            <Logo height={36} />
           </div>
           <div className="min-w-0 leading-tight">
             <p className="truncate text-sm font-semibold text-slate-900">Si Pantas</p>

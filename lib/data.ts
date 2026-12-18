@@ -17,7 +17,12 @@ export function friendlyError(msg: string): string {
   if (/duplicate key|unique constraint/i.test(msg)) return "Data sudah ada (duplikat).";
   return msg;
 }
-const done = (error: { message: string } | null): Result => (error ? { ok: false, error: friendlyError(error.message) } : { ok: true });
+const done = (error: { message: string } | null): Result => {
+  if (error) return { ok: false, error: friendlyError(error.message) };
+  // beri tahu lonceng notifikasi agar menyegarkan diri setelah data berubah
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("sipantas:data-changed"));
+  return { ok: true };
+};
 const must = <T,>(r: { data: T | null; error: { message: string } | null }): T => {
   if (r.error) throw new Error(friendlyError(r.error.message));
   return (r.data ?? ([] as unknown)) as T;

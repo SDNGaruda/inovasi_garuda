@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, ChevronRight, LogOut, Menu } from "lucide-react";
+import { ChevronRight, LogOut, Menu } from "lucide-react";
+import { NotificationBell } from "@/components/notification-bell";
 import { NAV, ROLE_LABEL, type Role } from "@/lib/roles";
 import { initials } from "@/lib/utils";
 import { useRole } from "@/components/role-provider";
@@ -47,10 +48,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
           </Select>
         )}
 
-        <button className="relative rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Notifikasi">
-          <Bell className="h-5 w-5" />
-          <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
-        </button>
+        <NotificationBell />
 
         {user && (
           <div className="flex items-center gap-3 border-l border-slate-200 pl-3 sm:pl-4">
