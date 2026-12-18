@@ -75,6 +75,14 @@ Semua dilakukan dari menu **Pengaturan & Manajemen User**, urut dari atas ke baw
 5. **Ekskul** (menu Kegiatan Ekskul): tambah ekskul dan anggota; keaktifan (%) diisi per anggota.
 6. **Program Sekolah**: tambah program dan unggah proposal/LPJ.
 
+## Daftar Nilai: TP bertingkat
+
+Setiap mata pelajaran punya kolom **TP1, TP2, … (1–12 kolom, atur dengan tombol − / + "Jumlah TP")**, lalu **UTS** dan **UAS**.
+Nilai akhir = rata-rata TP × bobot TP + UTS × bobot UTS + UAS × bobot UAS (bobot diatur admin di Pengaturan).
+TP yang dikosongkan **tidak dihitung 0** (rata-rata hanya dari TP yang sudah diisi), jadi guru bisa mengisi bertahap sepanjang semester.
+Tombol − tidak bisa mengurangi TP yang sudah berisi nilai. Tekan **Enter** atau panah atas/bawah untuk pindah baris di kolom yang sama.
+Nilai lama (satu nilai "Tugas") tetap aman dan tampil sebagai TP1. **Jalankan `supabase/patch-03.sql` sekali** di database yang sudah berjalan.
+
 ## Notifikasi (ikon lonceng)
 
 Notifikasi dihitung langsung dari data (tanpa tabel tambahan) dan hilang sendiri begitu masalahnya selesai. Diperbarui saat login,

@@ -73,6 +73,8 @@ create table if not exists public.grades (
   student_id     uuid not null references public.students(id) on delete cascade,
   subject_name   text not null,
   semester       text not null,                              -- contoh: '2026/2027-Ganjil'
+  -- tp_scores: nilai TP1, TP2, … (array JSON; null = belum diisi). Bila tidak kosong, task_score = rata-rata TP yang terisi (diisi trigger).
+  tp_scores      jsonb not null default '[]'::jsonb check (jsonb_typeof(tp_scores) = 'array' and jsonb_array_length(tp_scores) <= 12),
   task_score     numeric(5,2) not null default 0 check (task_score    between 0 and 100),
   midterm_score  numeric(5,2) not null default 0 check (midterm_score between 0 and 100),
   final_score    numeric(5,2) not null default 0 check (final_score   between 0 and 100),
@@ -237,12 +239,25 @@ create trigger protect_profile_role
   before update on public.profiles
   for each row execute function public.protect_profile_role();
 
--- 3.3 Hitung average_score memakai bobot dari settings (hanya trigger yang menulis kolom ini)
+-- 3.3 Hitung nilai akhir memakai bobot dari settings (hanya trigger yang menulis task_score/average_score)
+--     task_score = rata-rata TP yang sudah terisi (TP kosong tidak dihitung 0); tanpa TP, task_score diisi manual.
 create or replace function public.compute_average_score()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare
   wt numeric; wm numeric; wf numeric; total numeric;
+  el jsonb; v numeric; tp_sum numeric := 0; tp_n int := 0;
 begin
+  if jsonb_array_length(new.tp_scores) > 0 then
+    for el in select value from jsonb_array_elements(new.tp_scores) loop
+      if jsonb_typeof(el) = 'null' then continue; end if;
+      if jsonb_typeof(el) <> 'number' then raise exception 'Nilai TP harus berupa angka 0-100'; end if;
+      v := (el #>> '{}')::numeric;
+      if v < 0 or v > 100 then raise exception 'Nilai TP harus antara 0 dan 100'; end if;
+      tp_sum := tp_sum + v; tp_n := tp_n + 1;
+    end loop;
+    new.task_score := case when tp_n > 0 then round(tp_sum / tp_n, 2) else 0 end;
+  end if;
+
   select coalesce((select value::numeric from public.settings where key = 'grade_weight_task'),    30),
          coalesce((select value::numeric from public.settings where key = 'grade_weight_midterm'), 30),
          coalesce((select value::numeric from public.settings where key = 'grade_weight_final'),   40)

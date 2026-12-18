@@ -17,7 +17,7 @@ const WEIGHT_FIELDS = [
   ["weight_academic", "Akademik"], ["weight_attendance", "Kehadiran"],
   ["weight_extracurricular", "Ekskul"], ["weight_discipline", "Kedisiplinan"],
 ] as const;
-const GRADE_FIELDS = [["grade_weight_task", "Tugas"], ["grade_weight_midterm", "UTS"], ["grade_weight_final", "UAS"]] as const;
+const GRADE_FIELDS = [["grade_weight_task", "Rata-rata TP"], ["grade_weight_midterm", "UTS"], ["grade_weight_final", "UAS"]] as const;
 
 export default function PengaturanPage() {
   const [v, setV] = useState<Record<string, string>>(DEFAULT_SETTINGS);

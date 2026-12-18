@@ -101,30 +101,59 @@ export async function fetchRecentAttendance(studentId: string, limit = 10): Prom
 }
 
 /* ------------------------------- Nilai ------------------------------- */
-export type GradeRow = { task: number; mid: number; fin: number };
+/** tps = nilai TP1, TP2, … (null = belum diisi). `task` = rata-rata TP (diisi trigger di database). */
+export type GradeRow = { task: number; mid: number; fin: number; tps: (number | null)[] };
+export const MAX_TP = 12;
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Nilai "TP" untuk perhitungan: rata-rata TP yang terisi (TP kosong tidak dihitung 0).
+ *  Tanpa TP sama sekali → nilai tugas manual (data lama). Cermin dari trigger compute_average_score(). */
+export function taskOf(r: Pick<GradeRow, "task" | "tps">): number {
+  if (!r.tps.length) return r.task;
+  const f = r.tps.filter((x): x is number => x != null);
+  return f.length ? round2(f.reduce((a, b) => a + b, 0) / f.length) : 0;
+}
+/** Jumlah TP yang berisi nilai (untuk ringkasan). */
+export const filledTps = (tps: (number | null)[]) => tps.filter((x) => x != null).length;
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function parseTps(raw: any, task: number): (number | null)[] {
+  const tps = Array.isArray(raw) ? raw.map((x) => (x == null ? null : Number(x))) : [];
+  // Data lama (satu nilai tugas, tanpa rincian TP) ditampilkan sebagai TP1 agar tetap terlihat & rata-ratanya sama.
+  return tps.length === 0 && task > 0 ? [task] : tps;
+}
 
 export async function fetchGrades(studentIds: string[], subject: string, semester: string): Promise<Record<string, GradeRow>> {
   if (isDemoMode || !studentIds.length || !subject) return {};
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const rows = must<any[]>(await sb().from("grades").select("student_id, task_score, midterm_score, final_score").eq("subject_name", subject).eq("semester", semester).in("student_id", studentIds));
-  return Object.fromEntries(rows.map((r) => [r.student_id, { task: Number(r.task_score), mid: Number(r.midterm_score), fin: Number(r.final_score) }]));
+  const rows = must<any[]>(await sb().from("grades").select("student_id, tp_scores, task_score, midterm_score, final_score").eq("subject_name", subject).eq("semester", semester).in("student_id", studentIds));
+  return Object.fromEntries(rows.map((r) => {
+    const task = Number(r.task_score);
+    return [r.student_id, { task, mid: Number(r.midterm_score), fin: Number(r.final_score), tps: parseTps(r.tp_scores, task) }];
+  }));
 }
 
 export async function saveGrades(semester: string, subject: string, rows: ({ student_id: string } & GradeRow)[]): Promise<Result> {
   if (isDemoMode) return { ok: true };
   if (!subject.trim()) return { ok: false, error: "Isi nama mata pelajaran." };
   const { error } = await sb().from("grades").upsert(
-    rows.map((r) => ({ student_id: r.student_id, subject_name: subject.trim(), semester, task_score: r.task, midterm_score: r.mid, final_score: r.fin })),
+    rows.map((r) => ({
+      student_id: r.student_id, subject_name: subject.trim(), semester,
+      tp_scores: r.tps.slice(0, MAX_TP), task_score: taskOf(r), midterm_score: r.mid, final_score: r.fin,
+    })),
     { onConflict: "student_id,subject_name,semester" });
   return done(error);
 }
 
-export type OwnGrade = { subject: string } & GradeRow & { avg: number };
+export type OwnGrade = { subject: string; task: number; mid: number; fin: number; tps: number[]; avg: number };
 export async function fetchOwnGrades(studentId: string, semester: string): Promise<OwnGrade[]> {
   if (isDemoMode) return [];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const rows = must<any[]>(await sb().from("grades").select("subject_name, task_score, midterm_score, final_score, average_score").eq("student_id", studentId).eq("semester", semester).order("subject_name"));
-  return rows.map((r) => ({ subject: r.subject_name, task: Number(r.task_score), mid: Number(r.midterm_score), fin: Number(r.final_score), avg: Number(r.average_score) }));
+  const rows = must<any[]>(await sb().from("grades").select("subject_name, tp_scores, task_score, midterm_score, final_score, average_score").eq("student_id", studentId).eq("semester", semester).order("subject_name"));
+  return rows.map((r) => ({
+    subject: r.subject_name, task: Number(r.task_score), mid: Number(r.midterm_score), fin: Number(r.final_score), avg: Number(r.average_score),
+    tps: Array.isArray(r.tp_scores) ? r.tp_scores.filter((x: unknown) => x != null).map(Number) : [],
+  }));
 }
 
 /* ----------------------------- Program ----------------------------- */
